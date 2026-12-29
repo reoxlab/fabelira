@@ -29,6 +29,17 @@ Las voces se crean en Google Colab: tu computadora o tu teléfono solo muestra l
 
 </div>
 
+## Este fork (reoxlab)
+
+Fork público de [joaoelian204/fabelira](https://github.com/joaoelian204/fabelira), con la misma licencia MIT. Lo que agrega este fork:
+
+- **CLI headless** (`herramientas/fabelira-cli.py`) sobre el mismo motor Python: generar diálogos de personajes sin abrir la ventana, reusando la sesión de Google ya autorizada en la aplicación. Debe correrse como el mismo usuario que configuró la app, porque la sesión vive en su cartera de contraseñas.
+- **Selección y escucha de voces desde terminal**: `voces` lista las 17 voces con estilo y sexo; `escuchar <voz>` reproduce su muestra o deja la ruta del archivo.
+- **Generación por guion**: `generar --proyecto <slug> --guion <archivo> [--voz Personaje=voz]`; el proyecto es la carpeta en `Drive/Fabelira/<slug>` y salen audios por parte, uno completo y subtítulos SRT.
+- **Voces nuevas** con el flujo documentado en `docs/arquitectura.md` (describir, crear en Colab con Qwen3-TTS VoiceDesign, muestras y emociones, actualizar `recursos/voces.json`): solo voces inventadas o con permiso de su dueño. Las voces locales se registran en `~/.local/share/fabelira/voces-locales.json`; así entrará la voz de Francisco, con su permiso expreso, tras grabar una referencia limpia y juzgar la prueba a oído antes de usarla.
+
+Qué se piensa hacer: usar el CLI en la producción de vídeos de Reox Lab (diálogos cortos de personajes y narración con la voz registrada de Francisco), mantener el fork al día con el upstream y, si hace falta, envolver el CLI en un servidor MCP delgado. El CLI va primero porque es la base comprobable; el MCP sería solo una capa sobre él.
+
 ## Qué hace
 
 - **17 voces inventadas**, 9 de mujer y 8 de hombre, en seis estilos: terror, historias, redes, enseñar, drama y tráiler. Cada una con su muestra en cada idioma.
